@@ -1,36 +1,140 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Internet Reseller Manager
 
-## Getting Started
+An offline-first application for managing internet resellers, customer shops, deliveries, collections, and financial accounts.
 
-First, run the development server:
+Overview
 
-```bash
+Internet Reseller Manager is designed to simplify the daily operations of internet service resellers.
+
+The application provides tools to manage reseller shops, organize categories, record internet card deliveries, track payments and collections, and monitor account balances and financial statements.
+
+It is designed to work offline, keeping business data available locally without requiring a continuous internet connection.
+
+Features
+
+- Dashboard: View key business indicators and recent activities.
+- Reseller Management: Manage shops and reseller information.
+- Categories: Organize resellers into categories.
+- Deliveries: Record and track internet card deliveries.
+- Payments & Collections: Record payments and monitor collected amounts.
+- Accounts: Track balances, debits, credits, and account statements.
+- Opening Balances: Set initial balances for reseller accounts.
+- Reports: Review business and financial information.
+- Backup & Restore: Export and restore application data.
+- Offline-first: Work with locally stored data without continuous internet access.
+
+Technology Stack
+
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- Capacitor 9
+- SQLite
+- SQLite Web ("sql.js")
+- Native SQLite for Android
+
+Development Environment
+
+The project can be developed using Node.js and npm.
+
+Requirements
+
+- Node.js
+- npm
+- Git
+
+Installation
+
+Clone the repository:
+
+git clone https://github.com/BakrMuqbil/internet-reseller-manager.git
+cd internet-reseller-manager
+
+Install dependencies:
+
+npm install
+
+Start the development server:
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+http://localhost:3000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Available Scripts
 
-## Learn More
+Command| Description
+"npm run dev"| Start the development server
+"npm run build"| Build the production application
+"npm run lint"| Run ESLint checks
 
-To learn more about Next.js, take a look at the following resources:
+Android Application
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The project uses Capacitor to package the application for Android.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The web application is configured for static export:
 
-## Deploy on Vercel
+output: "export"
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The exported web files are generated in the "out/" directory.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Capacitor uses this directory as its web assets source:
+
+webDir: "out"
+
+Android Build
+
+The Android project is maintained in the "android/" directory.
+
+The APK build process is intended to run through GitHub Actions, using:
+
+1. Node.js
+2. Java and Android SDK
+3. npm dependency installation
+4. Next.js static build
+5. Capacitor synchronization
+6. Gradle Android build
+7. APK artifact upload
+
+The final Android application runs locally through Capacitor and does not require a Next.js server on the device.
+
+Data Storage
+
+The application uses SQLite-based local storage.
+
+The architecture supports browser-based SQLite and native SQLite on Android.
+
+Backup and restore functionality helps users preserve and transfer their data.
+
+Project Structure
+
+internet-reseller-manager/
+├── android/
+├── public/
+├── src/
+│   ├── app/
+│   ├── components/
+│   └── lib/
+├── capacitor.config.ts
+├── next.config.ts
+├── package.json
+└── README.md
+
+Project Status
+
+The core management modules have been implemented, including reseller management, categories, deliveries, payments, accounts, settings, and backup and restore.
+
+The project is currently being prepared for automated Android APK builds through GitHub Actions.
+
+Repository
+
+GitHub:
+
+https://github.com/BakrMuqbil/internet-reseller-manager
+
+---
+
+Internet Reseller Manager
+Offline-first management for internet reseller businesses.

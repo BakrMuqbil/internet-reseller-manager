@@ -14,7 +14,7 @@ export interface SettingRecord {
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
-  shop_name: "محل كروت الإنترنت",
+  shop_name: "نقطة بيع كروت الإنترنت",
   currency: "ر.ي",
   invoice_footer: "شكراً لثقتكم بنا",
 };

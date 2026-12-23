@@ -146,7 +146,7 @@ export default function DeliveriesPage() {
     setSuccess("");
 
     if (!resellerId) {
-      setError("يرجى اختيار المحل.");
+      setError("يرجى اختيار نقطة البيع.");
       return;
     }
 
@@ -227,7 +227,7 @@ export default function DeliveriesPage() {
           تسليم الكروت
         </h1>
         <p className="mt-1 text-sm text-gray-500">
-          إنشاء سندات تسليم الكروت للمحلات واحتساب المديونية تلقائياً.
+          إنشاء سندات تسليم الكروت للنقاط بيع واحتساب المديونية تلقائياً.
         </p>
       </div>
 
@@ -254,7 +254,7 @@ export default function DeliveriesPage() {
         <div className="grid gap-4 md:grid-cols-2">
           <div>
             <label className="mb-2 block text-sm font-medium text-gray-700">
-              المحل
+              نقطة البيع
             </label>
             <select
               value={resellerId}
@@ -262,7 +262,7 @@ export default function DeliveriesPage() {
               disabled={saving || loading}
               className="w-full rounded-lg border border-gray-300 bg-white p-3 text-sm outline-none focus:border-blue-500"
             >
-              <option value="">اختر المحل</option>
+              <option value="">اختر نقطة البيع</option>
               {resellers.map((reseller) => (
                 <option key={reseller.id} value={reseller.id}>
                   {reseller.name}
@@ -429,7 +429,7 @@ export default function DeliveriesPage() {
 
         {resellers.length === 0 && !loading && (
           <p className="text-sm text-amber-700">
-            لا توجد محلات نشطة. أضف محلاً أو فعّل أحد المحلات أولاً.
+            لا توجد نقاط بيع نشطة. أضف نقطة بيعاً أو فعّل أحد نقاط البيع أولاً.
           </p>
         )}
 
@@ -470,7 +470,7 @@ export default function DeliveriesPage() {
               <thead className="bg-gray-50 text-gray-600">
                 <tr>
                   <th className="p-3">رقم السند</th>
-                  <th className="p-3">المحل</th>
+                  <th className="p-3">نقطة البيع</th>
                   <th className="p-3">التاريخ</th>
                   <th className="p-3">الإجمالي</th>
                   <th className="p-3">الحالة</th>

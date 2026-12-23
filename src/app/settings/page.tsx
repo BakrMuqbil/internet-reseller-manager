@@ -109,7 +109,7 @@ export default function SettingsPage() {
             }
             required
             className="w-full rounded-lg border border-gray-300 p-3 text-sm outline-none focus:border-blue-500"
-            placeholder="اسم محل كروت الإنترنت"
+            placeholder="اسم نقطة بيع كروت الإنترنت"
           />
         </div>
 

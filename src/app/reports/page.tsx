@@ -96,7 +96,7 @@ export default function ReportsPage() {
         <header>
           <h1 className="text-2xl font-bold">التقارير</h1>
           <p className="mt-1 text-sm text-slate-500">
-            ملخص الحركة المالية وأرصدة المحلات والتسليمات والتحصيلات.
+            ملخص الحركة المالية وأرصدة نقاط البيع والتسليمات والتحصيلات.
           </p>
         </header>
 
@@ -125,13 +125,13 @@ export default function ReportsPage() {
             </label>
 
             <label className="text-sm">
-              <span className="mb-1 block">المحل</span>
+              <span className="mb-1 block">نقطة البيع</span>
               <select
                 value={resellerId}
                 onChange={(e) => setResellerId(e.target.value)}
                 className="w-full rounded-lg border p-2"
               >
-                <option value="">جميع المحلات</option>
+                <option value="">جميع نقاط البيع</option>
                 {resellers.map((reseller) => (
                   <option key={reseller.id} value={reseller.id}>
                     {reseller.name}
@@ -197,24 +197,24 @@ export default function ReportsPage() {
 
             {balances && (
               <section className="rounded-xl border bg-white p-4 shadow-sm">
-                <h2 className="mb-3 font-bold">ملخص أرصدة المحلات</h2>
+                <h2 className="mb-3 font-bold">ملخص أرصدة نقاط البيع</h2>
 
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  <SmallStat title="عدد المحلات" value={balances.total_resellers} />
-                  <SmallStat title="محلات مدينة" value={balances.debtor_count} />
-                  <SmallStat title="محلات دائنة" value={balances.creditor_count} />
+                  <SmallStat title="عدد نقاط البيع" value={balances.total_resellers} />
+                  <SmallStat title="نقاط بيع مدينة" value={balances.debtor_count} />
+                  <SmallStat title="نقاط بيع دائنة" value={balances.creditor_count} />
                   <SmallStat title="أرصدة صفرية" value={balances.balanced_count} />
                 </div>
 
                 <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div className="rounded-lg bg-red-50 p-3">
-                    <p className="text-sm text-red-700">إجمالي ديون المحلات</p>
+                    <p className="text-sm text-red-700">إجمالي ديون نقاط البيع</p>
                     <p className="mt-1 font-bold text-red-800">
                       {formatMoney(balances.total_debt)}
                     </p>
                   </div>
                   <div className="rounded-lg bg-green-50 p-3">
-                    <p className="text-sm text-green-700">إجمالي أرصدة المحلات الدائنة</p>
+                    <p className="text-sm text-green-700">إجمالي أرصدة نقاط البيع الدائنة</p>
                     <p className="mt-1 font-bold text-green-800">
                       {formatMoney(balances.total_credit_balance)}
                     </p>
@@ -226,7 +226,7 @@ export default function ReportsPage() {
                   <table className="w-full min-w-[520px] text-right text-sm">
                     <thead className="bg-slate-100">
                       <tr>
-                        <th className="p-3">المحل</th>
+                        <th className="p-3">نقطة البيع</th>
                         <th className="p-3">مدين</th>
                         <th className="p-3">دائن</th>
                         <th className="p-3">الرصيد</th>
@@ -259,7 +259,7 @@ export default function ReportsPage() {
                       {balances.balances.length === 0 && (
                         <tr>
                           <td colSpan={4} className="p-5 text-center text-slate-500">
-                            لا توجد محلات.
+                            لا توجد نقاط بيع.
                           </td>
                         </tr>
                       )}

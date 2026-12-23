@@ -65,11 +65,11 @@ export class PaymentRepository {
       const reseller = resellerResult.values?.[0];
 
       if (!reseller) {
-        throw new Error("المحل غير موجود.");
+        throw new Error("نقطة البيع غير موجود.");
       }
 
       if (reseller.status !== "active") {
-        throw new Error("لا يمكن تسجيل تحصيل لمحل موقوف.");
+        throw new Error("لا يمكن تسجيل تحصيل لنقطة بيع موقوف.");
       }
 
       if (

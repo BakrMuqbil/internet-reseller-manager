@@ -2,7 +2,17 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { Capacitor } from "@capacitor/core";
+import {
+  Filesystem,
+  Directory,
+  Encoding,
+} from "@capacitor/filesystem";
+
 import { backupService } from "@/lib/backup/backup.service";
+
+const BACKUP_FOLDER =
+  "InternetResellerManager/Backups";
 
 export default function BackupPage() {
   const fileInput = useRef<HTMLInputElement>(null);
@@ -18,30 +28,70 @@ export default function BackupPage() {
     setError("");
 
     try {
+      // إنشاء محتوى النسخة من قاعدة البيانات.
       const backup = await backupService.createBackup();
 
-      const blob = new Blob(
-        [backup.content],
-        { type: "application/json;charset=utf-8" }
-      );
+      if (Capacitor.isNativePlatform()) {
+        // حفظ النسخة داخل مجلد Documents على Android.
+        const path = `${BACKUP_FOLDER}/${backup.fileName}`;
 
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
+        await Filesystem.writeFile({
+          path,
+          data: backup.content,
+          directory: Directory.Documents,
+          encoding: Encoding.UTF8,
+          recursive: true,
+        });
 
-      link.href = url;
-      link.download = backup.fileName;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
+        // التحقق من وجود الملف بعد الكتابة.
+        const savedFile = await Filesystem.stat({
+          path,
+          directory: Directory.Documents,
+        });
 
-      URL.revokeObjectURL(url);
+        if (!savedFile || savedFile.size <= 0) {
+          throw new Error(
+            "لم يتم التأكد من حفظ ملف النسخة الاحتياطية."
+          );
+        }
 
-      setMessage("تم إنشاء النسخة الاحتياطية وتنزيلها بنجاح.");
+        setMessage(
+          `تم حفظ النسخة الاحتياطية بنجاح.\n\n` +
+          `المسار: Documents/${BACKUP_FOLDER}/${backup.fileName}\n\n` +
+          `حجم الملف: ${savedFile.size} بايت`
+        );
+      } else {
+        // تنزيل عادي عند استخدام نسخة المتصفح.
+        const blob = new Blob(
+          [backup.content],
+          {
+            type: "application/json;charset=utf-8",
+          }
+        );
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = backup.fileName;
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        window.setTimeout(() => {
+          URL.revokeObjectURL(url);
+        }, 1000);
+
+        setMessage(
+          "تم تجهيز ملف النسخة الاحتياطية للتنزيل."
+        );
+      }
     } catch (err) {
       setError(
         err instanceof Error
           ? err.message
-          : "تعذر إنشاء النسخة الاحتياطية."
+          : "تعذر حفظ النسخة الاحتياطية."
       );
     } finally {
       setCreating(false);
@@ -61,10 +111,16 @@ export default function BackupPage() {
 
     try {
       if (!file.name.toLowerCase().endsWith(".json")) {
-        throw new Error("يرجى اختيار ملف نسخة احتياطية بصيغة JSON.");
+        throw new Error(
+          "يرجى اختيار ملف نسخة احتياطية بصيغة JSON."
+        );
       }
 
       const content = await file.text();
+
+      if (!content.trim()) {
+        throw new Error("ملف النسخة الاحتياطية فارغ.");
+      }
 
       const confirmed = window.confirm(
         "تحذير: ستُستبدل بيانات التطبيق الحالية ببيانات النسخة الاحتياطية. هل تريد المتابعة؟"
@@ -72,12 +128,13 @@ export default function BackupPage() {
 
       if (!confirmed) return;
 
-      const result = await backupService.restoreBackup(content);
+      const result =
+        await backupService.restoreBackup(content);
 
       setMessage(result.message);
 
       window.alert(
-        "تمت الاستعادة. يُفضّل إعادة تحميل التطبيق."
+        "تمت الاستعادة بنجاح. يُفضّل إعادة تحميل التطبيق."
       );
     } catch (err) {
       setError(
@@ -116,8 +173,18 @@ export default function BackupPage() {
           </h2>
 
           <p className="mt-2 text-sm leading-7 text-gray-500">
-            إنشاء ملف يحتوي على بيانات قاعدة البيانات
-            بالكامل، ويمكن الاحتفاظ به خارج التطبيق.
+            إنشاء ملف JSON يحتوي على بيانات قاعدة
+            البيانات بالكامل وحفظه خارج مساحة التطبيق
+            الداخلية.
+          </p>
+        </div>
+
+        <div className="rounded-lg bg-blue-50 p-3 text-sm leading-7 text-blue-800">
+          <p className="font-semibold">
+            مكان الحفظ على Android:
+          </p>
+          <p dir="ltr" className="break-all text-left">
+            Documents/{BACKUP_FOLDER}/
           </p>
         </div>
 
@@ -128,8 +195,8 @@ export default function BackupPage() {
           className="w-full rounded-lg bg-blue-600 px-5 py-3 font-medium text-white hover:bg-blue-700 disabled:opacity-60"
         >
           {creating
-            ? "جارٍ إنشاء النسخة..."
-            : "إنشاء وتنزيل نسخة احتياطية"}
+            ? "جارٍ إنشاء وحفظ النسخة..."
+            : "إنشاء وحفظ نسخة احتياطية"}
         </button>
       </section>
 
@@ -140,8 +207,8 @@ export default function BackupPage() {
           </h2>
 
           <p className="mt-2 text-sm leading-7 text-gray-500">
-            اختر ملف JSON سابقاً لاستعادة بيانات قاعدة
-            البيانات منه.
+            اختر ملف JSON من الهاتف لاستعادة بيانات
+            قاعدة البيانات منه.
           </p>
         </div>
 
@@ -162,13 +229,13 @@ export default function BackupPage() {
       </section>
 
       {error && (
-        <div className="rounded-lg bg-red-50 p-4 text-sm text-red-700">
+        <div className="whitespace-pre-line rounded-lg bg-red-50 p-4 text-sm text-red-700">
           {error}
         </div>
       )}
 
       {message && (
-        <div className="rounded-lg bg-green-50 p-4 text-sm text-green-700">
+        <div className="whitespace-pre-line rounded-lg bg-green-50 p-4 text-sm leading-7 text-green-700">
           {message}
         </div>
       )}

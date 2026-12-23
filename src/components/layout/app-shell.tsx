@@ -2,12 +2,14 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
+import { App as CapacitorApp } from "@capacitor/app";
+import { Capacitor } from "@capacitor/core";
 
 const navigationItems = [
-  { label: "لوحة التحكم", href: "/", icon: "⌂" },
-  { label: "المحلات", href: "/resellers", icon: "▣" },
+  { label: "لوحة التحكم", href: "/dashboard", icon: "⌂" },
+  { label: "نقاط البيع", href: "/resellers", icon: "▣" },
   { label: "الفئات", href: "/categories", icon: "▤" },
   { label: "التسليمات", href: "/deliveries", icon: "⇧" },
   { label: "التحصيلات", href: "/payments", icon: "⇩" },
@@ -23,7 +25,9 @@ export default function AppShell({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+  const isHome = pathname === "/";
 
   useEffect(() => {
     setMenuOpen(false);
@@ -40,6 +44,50 @@ export default function AppShell({
     return () => window.removeEventListener("keydown", handleEscape);
   }, [menuOpen]);
 
+  const handleBack = useCallback(() => {
+    if (menuOpen) {
+      setMenuOpen(false);
+      return;
+    }
+
+    if (!isHome) {
+      router.replace("/");
+      return;
+    }
+
+    const confirmed = window.confirm(
+      "هل تريد الخروج من التطبيق؟"
+    );
+
+    if (confirmed && Capacitor.isNativePlatform()) {
+      void CapacitorApp.exitApp();
+    }
+  }, [menuOpen, isHome, router]);
+
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+
+    let removeListener: (() => void) | undefined;
+    let active = true;
+
+    CapacitorApp.addListener("backButton", () => {
+      handleBack();
+    }).then((listener) => {
+      if (active) {
+        removeListener = () => {
+          void listener.remove();
+        };
+      } else {
+        void listener.remove();
+      }
+    });
+
+    return () => {
+      active = false;
+      removeListener?.();
+    };
+  }, [handleBack]);
+
   function isActive(href: string) {
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
@@ -47,7 +95,7 @@ export default function AppShell({
 
   return (
     <div className="min-h-screen bg-slate-50">
-      {/* Fixed menu button - Left */}
+      {/* Fixed menu button */}
       <button
         type="button"
         onClick={() => setMenuOpen(true)}
@@ -68,7 +116,7 @@ export default function AppShell({
         />
       )}
 
-      {/* Side drawer - Left */}
+      {/* Side drawer */}
       <aside
         className={`fixed left-0 top-0 z-[60] flex h-full w-[290px] max-w-[85vw] flex-col border-r border-slate-200 bg-white shadow-2xl transition-transform duration-300 ${
           menuOpen ? "translate-x-0" : "-translate-x-full"
@@ -81,7 +129,7 @@ export default function AppShell({
               مدير موزعي الإنترنت
             </h2>
             <p className="mt-1 text-xs text-slate-300">
-              نظام إدارة المحلات والتوزيع
+              نظام إدارة نقاط البيع والتوزيع
             </p>
           </div>
 
@@ -139,6 +187,20 @@ export default function AppShell({
       </aside>
 
       <main className="min-h-screen">
+        {!isHome && (
+          <div className="flex items-center gap-3 px-4 pb-2 pt-4 sm:px-6">
+            <button
+              type="button"
+              onClick={() => router.replace("/")}
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-100 active:scale-95"
+              aria-label="العودة إلى الصفحة الرئيسية"
+            >
+              <span className="text-lg">→</span>
+              العودة للرئيسية
+            </button>
+          </div>
+        )}
+
         {children}
       </main>
     </div>

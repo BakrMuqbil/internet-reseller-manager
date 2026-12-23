@@ -45,7 +45,7 @@ export default function CleanupResellersPage() {
     const newest = rows[0];
 
     const confirmed = window.confirm(
-      `سيتم الاحتفاظ بالمحل "${newest.name}" رقم ${newest.id} وحذف ${rows.length - 1} محلات أقدم. هل توافق؟`
+      `سيتم الاحتفاظ بنقطة البيع "${newest.name}" رقم ${newest.id} وحذف ${rows.length - 1} نقاط بيع أقدم. هل توافق؟`
     );
 
     if (!confirmed) return;
@@ -64,7 +64,7 @@ export default function CleanupResellersPage() {
       await saveDatabase();
 
       setDone(true);
-      setMessage("تم حذف المحلات القديمة بنجاح.");
+      setMessage("تم حذف نقاط البيع القديمة بنجاح.");
       await load();
     } catch (error) {
       setMessage(
@@ -81,11 +81,11 @@ export default function CleanupResellersPage() {
     <main dir="rtl" className="min-h-screen bg-slate-50 p-6">
       <div className="mx-auto max-w-xl rounded-2xl bg-white p-6 shadow">
         <h1 className="mb-4 text-xl font-bold">
-          تنظيف المحلات التجريبية
+          تنظيف نقاط البيع التجريبية
         </h1>
 
         <p className="mb-4 text-sm text-slate-600">
-          سيتم الاحتفاظ بأحدث محل حسب رقم السجل وحذف المحلات الأقدم.
+          سيتم الاحتفاظ بأحدث نقطة بيع حسب رقم السجل وحذف نقاط البيع الأقدم.
         </p>
 
         {loading ? (
@@ -112,7 +112,7 @@ export default function CleanupResellersPage() {
                 onClick={() => void cleanup()}
                 className="w-full rounded-xl bg-red-600 p-3 font-semibold text-white"
               >
-                حذف المحلات القديمة
+                حذف نقاط البيع القديمة
               </button>
             )}
           </>

@@ -39,7 +39,7 @@ export class DashboardRepository {
   ): Promise<DashboardOverview> {
     const db = await getDatabase();
 
-    // الأرصدة الحالية وعدد المحلات النشطة.
+    // الأرصدة الحالية وعدد نقاط البيع النشطة.
     const balancesResult = await db.query(
       `SELECT
         COALESCE(SUM(
@@ -192,7 +192,7 @@ export class DashboardRepository {
       amount: Number(row.amount),
     }));
 
-    // أعلى خمسة محلات من حيث المديونية الحالية.
+    // أعلى خمسة نقاط بيع من حيث المديونية الحالية.
     const debtorsResult = await db.query(
       `SELECT
         r.id AS reseller_id,

@@ -82,11 +82,11 @@ export class DeliveryRepository {
       const reseller = resellerResult.values?.[0];
 
       if (!reseller) {
-        throw new Error("المحل غير موجود.");
+        throw new Error("نقطة البيع غير موجود.");
       }
 
       if (reseller.status !== "active") {
-        throw new Error("لا يمكن تسجيل تسليم لمحل موقوف.");
+        throw new Error("لا يمكن تسجيل تسليم لنقطة بيع موقوف.");
       }
 
       let totalAmount = 0;

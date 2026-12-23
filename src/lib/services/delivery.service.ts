@@ -8,7 +8,7 @@ import type {
 
 function validateInput(input: DeliveryInput): DeliveryInput {
   if (!Number.isInteger(input.reseller_id) || input.reseller_id <= 0) {
-    throw new Error("يرجى اختيار محل صحيح.");
+    throw new Error("يرجى اختيار نقطة بيع صحيح.");
   }
 
   if (!input.document_date) {

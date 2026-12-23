@@ -51,7 +51,7 @@ export default function ResellersPage() {
       setError(
         err instanceof Error
           ? err.message
-          : "تعذر تحميل المحلات.",
+          : "تعذر تحميل نقاط البيع.",
       );
     } finally {
       setLoading(false);
@@ -131,7 +131,7 @@ export default function ResellersPage() {
     event.preventDefault();
 
     if (!form.name.trim()) {
-      setError("يرجى إدخال اسم المحل.");
+      setError("يرجى إدخال اسم نقطة البيع.");
       return;
     }
 
@@ -156,10 +156,10 @@ export default function ResellersPage() {
 
       if (editingId !== null) {
         await resellerService.update(editingId, form);
-        setSuccess("تم تحديث بيانات المحل بنجاح.");
+        setSuccess("تم تحديث بيانات نقطة البيع بنجاح.");
       } else {
         await resellerService.create(form);
-        setSuccess("تمت إضافة المحل ورصيده الافتتاحي بنجاح.");
+        setSuccess("تمت إضافة نقطة البيع ورصيده الافتتاحي بنجاح.");
       }
 
       setShowForm(false);
@@ -184,8 +184,8 @@ export default function ResellersPage() {
 
     const confirmed = window.confirm(
       nextStatus === "inactive"
-        ? `هل تريد إيقاف المحل "${reseller.name}"؟`
-        : `هل تريد تفعيل المحل "${reseller.name}"؟`,
+        ? `هل تريد إيقاف نقطة البيع "${reseller.name}"؟`
+        : `هل تريد تفعيل نقطة البيع "${reseller.name}"؟`,
     );
 
     if (!confirmed) return;
@@ -199,13 +199,13 @@ export default function ResellersPage() {
         nextStatus,
       );
 
-      setSuccess("تم تحديث حالة المحل بنجاح.");
+      setSuccess("تم تحديث حالة نقطة البيع بنجاح.");
       await loadResellers();
     } catch (err) {
       setError(
         err instanceof Error
           ? err.message
-          : "تعذر تحديث حالة المحل.",
+          : "تعذر تحديث حالة نقطة البيع.",
       );
     }
   }
@@ -227,10 +227,10 @@ export default function ResellersPage() {
         <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <h1 className="text-2xl font-bold text-slate-900">
-              المحلات والموزعون
+              نقاط البيع والموزعون
             </h1>
             <p className="mt-2 text-sm text-slate-500">
-              إدارة بيانات المحلات ومتابعة حالة نشاطها.
+              إدارة بيانات نقاط البيع ومتابعة حالة نشاطها.
             </p>
           </div>
 
@@ -239,7 +239,7 @@ export default function ResellersPage() {
             onClick={openAddForm}
             className="rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white transition hover:bg-blue-700"
           >
-            + إضافة محل جديد
+            + إضافة نقطة بيع جديد
           </button>
         </header>
 
@@ -258,7 +258,7 @@ export default function ResellersPage() {
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <p className="text-sm text-slate-500">
-              إجمالي المحلات المعروضة
+              إجمالي نقاط البيع المعروضة
             </p>
             <p className="mt-2 text-3xl font-bold">
               {resellers.length}
@@ -267,7 +267,7 @@ export default function ResellersPage() {
 
           <div className="rounded-2xl border border-green-200 bg-white p-5 shadow-sm">
             <p className="text-sm text-slate-500">
-              المحلات النشطة
+              نقاط البيع النشطة
             </p>
             <p className="mt-2 text-3xl font-bold text-green-600">
               {activeCount}
@@ -276,7 +276,7 @@ export default function ResellersPage() {
 
           <div className="rounded-2xl border border-red-200 bg-white p-5 shadow-sm">
             <p className="text-sm text-slate-500">
-              المحلات الموقوفة
+              نقاط البيع الموقوفة
             </p>
             <p className="mt-2 text-3xl font-bold text-red-600">
               {inactiveCount}
@@ -290,7 +290,7 @@ export default function ResellersPage() {
               type="search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="ابحث باسم المحل أو رقم الهاتف..."
+              placeholder="ابحث باسم نقطة البيع أو رقم الهاتف..."
               className="min-w-0 flex-1 rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
             />
 
@@ -312,7 +312,7 @@ export default function ResellersPage() {
 
         <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
           <div className="border-b border-slate-100 p-4">
-            <h2 className="font-bold">قائمة المحلات</h2>
+            <h2 className="font-bold">قائمة نقاط البيع</h2>
           </div>
 
           {loading ? (
@@ -322,10 +322,10 @@ export default function ResellersPage() {
           ) : resellers.length === 0 ? (
             <div className="p-10 text-center">
               <p className="font-semibold text-slate-700">
-                لا توجد محلات لعرضها
+                لا توجد نقاط بيع لعرضها
               </p>
               <p className="mt-2 text-sm text-slate-500">
-                أضف محلاً جديداً أو غيّر خيارات البحث.
+                أضف نقطة بيعاً جديداً أو غيّر خيارات البحث.
               </p>
             </div>
           ) : (
@@ -333,7 +333,7 @@ export default function ResellersPage() {
               <table className="w-full min-w-[650px] text-right text-sm">
                 <thead className="bg-slate-50 text-slate-500">
                   <tr>
-                    <th className="px-4 py-4 font-semibold">المحل</th>
+                    <th className="px-4 py-4 font-semibold">نقطة البيع</th>
                     <th className="px-4 py-4 font-semibold">المسؤول</th>
                     <th className="px-4 py-4 font-semibold">الهاتف</th>
                     <th className="px-4 py-4 font-semibold">الحالة</th>
@@ -417,8 +417,8 @@ export default function ResellersPage() {
               <div className="mb-5 flex items-center justify-between">
                 <h2 className="text-xl font-bold">
                   {editingId !== null
-                    ? "تعديل بيانات المحل"
-                    : "إضافة محل جديد"}
+                    ? "تعديل بيانات نقطة البيع"
+                    : "إضافة نقطة بيع جديد"}
                 </h2>
 
                 <button
@@ -435,7 +435,7 @@ export default function ResellersPage() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
                   <label className="mb-2 block text-sm font-semibold">
-                    اسم المحل *
+                    اسم نقطة البيع *
                   </label>
                   <input
                     required
@@ -443,7 +443,7 @@ export default function ResellersPage() {
                     onChange={(event) =>
                       updateField("name", event.target.value)
                     }
-                    placeholder="اسم المحل التجاري"
+                    placeholder="اسم نقطة البيع التجاري"
                     className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-blue-500"
                   />
                 </div>
@@ -499,7 +499,7 @@ export default function ResellersPage() {
                         الرصيد الافتتاحي
                       </h3>
                       <p className="mt-1 text-xs text-slate-500">
-                        أدخل الرصيد السابق للمحل عند بدء استخدام النظام.
+                        أدخل الرصيد السابق للنقطة بيع عند بدء استخدام النظام.
                       </p>
                     </div>
 
@@ -517,8 +517,8 @@ export default function ResellersPage() {
                         className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-blue-500"
                       >
                         <option value="none">بدون رصيد</option>
-                        <option value="debit">مدين - المحل عليه مبلغ</option>
-                        <option value="credit">دائن - للمحل مبلغ لدينا</option>
+                        <option value="debit">مدين - نقطة البيع عليه مبلغ</option>
+                        <option value="credit">دائن - للنقطة بيع مبلغ لدينا</option>
                       </select>
                     </div>
 
@@ -547,8 +547,8 @@ export default function ResellersPage() {
                         />
                         <p className="mt-2 text-xs text-slate-500">
                           {form.opening_balance_type === "debit"
-                            ? "سيُضاف المبلغ إلى مديونية المحل."
-                            : "سيُسجل المبلغ كرصيد دائن للمحل."}
+                            ? "سيُضاف المبلغ إلى مديونية نقطة البيع."
+                            : "سيُسجل المبلغ كرصيد دائن للنقطة بيع."}
                         </p>
                       </div>
                     )}
@@ -589,7 +589,7 @@ export default function ResellersPage() {
                       ? "جارٍ الحفظ..."
                       : editingId !== null
                         ? "حفظ التعديلات"
-                        : "إضافة المحل"}
+                        : "إضافة نقطة البيع"}
                   </button>
                 </div>
               </form>

@@ -64,7 +64,7 @@ export default function PaymentsPage() {
     const parsedAmount = Number(amount);
 
     if (!resellerId) {
-      setError("يرجى اختيار المحل.");
+      setError("يرجى اختيار نقطة البيع.");
       return;
     }
 
@@ -78,12 +78,12 @@ export default function PaymentsPage() {
     );
 
     if (!reseller) {
-      setError("المحل المحدد غير موجود أو غير نشط.");
+      setError("نقطة البيع المحدد غير موجود أو غير نشط.");
       return;
     }
 
     const confirmed = window.confirm(
-      `تأكيد تسجيل تحصيل بقيمة ${parsedAmount.toLocaleString("en-US")} ر.ي من المحل "${reseller.name}"؟\n\nسيتم اعتماد سند التحصيل وتحديث الحساب مباشرة.`
+      `تأكيد تسجيل تحصيل بقيمة ${parsedAmount.toLocaleString("en-US")} ر.ي من نقطة البيع "${reseller.name}"؟\n\nسيتم اعتماد سند التحصيل وتحديث الحساب مباشرة.`
     );
 
     if (!confirmed) return;
@@ -123,7 +123,7 @@ export default function PaymentsPage() {
       <div>
         <h1 className="text-2xl font-bold">التحصيلات</h1>
         <p className="mt-2 text-sm text-gray-500">
-          تسجيل المبالغ المستلمة من المحلات واعتمادها في الحسابات.
+          تسجيل المبالغ المستلمة من نقاط البيع واعتمادها في الحسابات.
         </p>
       </div>
 
@@ -145,7 +145,7 @@ export default function PaymentsPage() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="mb-2 block text-sm font-medium">
-              المحل
+              نقطة البيع
             </label>
 
             <select
@@ -154,7 +154,7 @@ export default function PaymentsPage() {
               required
               className="w-full rounded-lg border p-3"
             >
-              <option value="">اختر المحل</option>
+              <option value="">اختر نقطة البيع</option>
 
               {resellers.map((reseller) => (
                 <option key={reseller.id} value={reseller.id}>
@@ -234,8 +234,8 @@ export default function PaymentsPage() {
           </div>
 
           <div className="rounded-lg bg-blue-50 p-3 text-sm text-blue-800">
-            تنبيه: إذا تجاوز مبلغ التحصيل الدين المستحق على المحل، يتحول
-            المبلغ الزائد إلى رصيد دائن لصالح المحل.
+            تنبيه: إذا تجاوز مبلغ التحصيل الدين المستحق على نقطة البيع، يتحول
+            المبلغ الزائد إلى رصيد دائن لصالح نقطة البيع.
           </div>
 
           <button
@@ -265,7 +265,7 @@ export default function PaymentsPage() {
               <thead className="bg-gray-50">
                 <tr>
                   <th className="p-3">رقم السند</th>
-                  <th className="p-3">المحل</th>
+                  <th className="p-3">نقطة البيع</th>
                   <th className="p-3">التاريخ</th>
                   <th className="p-3">المبلغ</th>
                   <th className="p-3">طريقة الدفع</th>

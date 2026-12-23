@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "مدير موزعي الإنترنت",
-  description: "نظام إدارة محلات وموزعي كروت الإنترنت",
+  description: "نظام إدارة نقاط بيع وموزعي كروت الإنترنت",
 };
 
 export default function RootLayout({

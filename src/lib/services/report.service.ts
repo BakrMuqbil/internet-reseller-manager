@@ -31,7 +31,7 @@ export class ReportService {
       reseller_id !== undefined &&
       (!Number.isInteger(reseller_id) || reseller_id <= 0)
     ) {
-      throw new Error("رقم المحل غير صالح.");
+      throw new Error("رقم نقطة البيع غير صالح.");
     }
   }
 

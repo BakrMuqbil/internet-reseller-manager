@@ -59,7 +59,7 @@ export default function AccountsPage() {
           setError(
             err instanceof Error
               ? err.message
-              : "تعذر تحميل أرصدة المحلات."
+              : "تعذر تحميل أرصدة نقاط البيع."
           );
         }
       } finally {
@@ -76,7 +76,7 @@ export default function AccountsPage() {
 
   async function loadStatement() {
     if (!selectedReseller) {
-      setError("يرجى اختيار محل أولاً.");
+      setError("يرجى اختيار نقطة بيع أولاً.");
       return;
     }
 
@@ -131,7 +131,7 @@ export default function AccountsPage() {
         </h1>
 
         <p className="text-sm text-gray-500">
-          متابعة أرصدة المحلات والحركات المالية.
+          متابعة أرصدة نقاط البيع والحركات المالية.
         </p>
       </header>
 
@@ -146,7 +146,7 @@ export default function AccountsPage() {
 
       <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-xl border bg-white p-4">
-          <p className="text-sm text-gray-500">عدد المحلات</p>
+          <p className="text-sm text-gray-500">عدد نقاط البيع</p>
           <p className="mt-2 text-2xl font-bold text-gray-900">
             {loading ? "..." : balances.length}
           </p>
@@ -177,7 +177,7 @@ export default function AccountsPage() {
       <section className="space-y-4 rounded-xl border bg-white p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-bold text-gray-900">
-            أرصدة المحلات
+            أرصدة نقاط البيع
           </h2>
 
           <span className="text-sm text-gray-500">
@@ -191,14 +191,14 @@ export default function AccountsPage() {
           </p>
         ) : balances.length === 0 ? (
           <p className="py-8 text-center text-gray-500">
-            لا توجد محلات مسجلة.
+            لا توجد نقاط بيع مسجلة.
           </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[600px] text-right text-sm">
               <thead className="bg-gray-50 text-gray-600">
                 <tr>
-                  <th className="p-3">المحل</th>
+                  <th className="p-3">نقطة البيع</th>
                   <th className="p-3">إجمالي المدين</th>
                   <th className="p-3">إجمالي الدائن</th>
                   <th className="p-3">الرصيد</th>
@@ -260,11 +260,11 @@ export default function AccountsPage() {
       <section className="space-y-4 rounded-xl border bg-white p-4">
         <div>
           <h2 className="text-lg font-bold text-gray-900">
-            كشف حساب محل
+            كشف حساب نقطة بيع
           </h2>
 
           <p className="mt-1 text-sm text-gray-500">
-            اختر المحل والفترة الزمنية لعرض تفاصيل الحركات.
+            اختر نقطة البيع والفترة الزمنية لعرض تفاصيل الحركات.
           </p>
         </div>
 
@@ -274,7 +274,7 @@ export default function AccountsPage() {
               htmlFor="reseller"
               className="block text-sm font-medium text-gray-700"
             >
-              المحل
+              نقطة البيع
             </label>
 
             <select
@@ -286,7 +286,7 @@ export default function AccountsPage() {
               }}
               className="w-full rounded-lg border border-gray-300 bg-white p-3 text-sm outline-none focus:border-blue-500"
             >
-              <option value="">اختر المحل</option>
+              <option value="">اختر نقطة البيع</option>
 
               {balances.map((item) => (
                 <option
@@ -447,7 +447,7 @@ export default function AccountsPage() {
             </div>
 
             <p className="text-xs text-gray-500">
-              الرصيد الموجب يعني أن المحل مدين، والرصيد السالب يعني أن للمحل رصيداً دائناً.
+              الرصيد الموجب يعني أن نقطة البيع مدين، والرصيد السالب يعني أن للنقطة بيع رصيداً دائناً.
             </p>
           </div>
         )}

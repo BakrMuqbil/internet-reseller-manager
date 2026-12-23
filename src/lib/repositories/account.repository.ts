@@ -33,7 +33,7 @@ interface TransactionRow {
 
 export class AccountRepository {
   /**
-   * عرض أرصدة جميع المحلات، بما فيها المحلات التي لا تملك حركات.
+   * عرض أرصدة جميع نقاط البيع، بما فيها نقاط البيع التي لا تملك حركات.
    */
   async listBalances(): Promise<AccountBalance[]> {
     const db = await getDatabase();
@@ -67,7 +67,7 @@ export class AccountRepository {
   }
 
   /**
-   * جلب كشف حساب محل مع الرصيد الافتتاحي
+   * جلب كشف حساب نقطة بيع مع الرصيد الافتتاحي
    * والرصيد التراكمي لكل حركة.
    */
   async getStatement(

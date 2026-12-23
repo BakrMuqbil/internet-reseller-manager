@@ -14,7 +14,7 @@ import type {
 
 export class ReportRepository {
   /**
-   * إنشاء شروط تصفية التاريخ والمحل.
+   * إنشاء شروط تصفية التاريخ ونقطة البيع.
    */
   private buildDateConditions(
     dateColumn: string,
@@ -163,7 +163,7 @@ const conditions: string[] = [`${tableAlias}.status = 'posted'`];
   }
 
   /**
-   * تقرير أرصدة جميع المحلات.
+   * تقرير أرصدة جميع نقاط البيع.
    */
   async getResellerBalanceReport(): Promise<ResellerBalanceReport> {
     const db = await getDatabase();

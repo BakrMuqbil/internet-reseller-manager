@@ -11,7 +11,7 @@ function validateInput(input: PaymentInput): PaymentInput {
     !Number.isInteger(input.reseller_id) ||
     input.reseller_id <= 0
   ) {
-    throw new Error("يرجى اختيار محل صحيح.");
+    throw new Error("يرجى اختيار نقطة بيع صحيح.");
   }
 
   if (!input.payment_date) {

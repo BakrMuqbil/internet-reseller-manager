@@ -15,14 +15,14 @@ export class AccountService {
   }
 
   /**
-   * عرض أرصدة جميع المحلات.
+   * عرض أرصدة جميع نقاط البيع.
    */
   async listBalances(): Promise<AccountBalance[]> {
     return this.repository.listBalances();
   }
 
   /**
-   * عرض كشف حساب محل مع إمكانية تحديد فترة زمنية.
+   * عرض كشف حساب نقطة بيع مع إمكانية تحديد فترة زمنية.
    */
   async getStatement(
     filters: AccountStatementFilters
@@ -31,7 +31,7 @@ export class AccountService {
       !Number.isInteger(filters.reseller_id) ||
       filters.reseller_id <= 0
     ) {
-      throw new Error("يجب اختيار محل صحيح.");
+      throw new Error("يجب اختيار نقطة بيع صحيح.");
     }
 
     if (filters.from_date && !this.isValidDate(filters.from_date)) {
@@ -53,7 +53,7 @@ export class AccountService {
     const statement = await this.repository.getStatement(filters);
 
     if (!statement) {
-      throw new Error("المحل المطلوب غير موجود.");
+      throw new Error("نقطة البيع المطلوب غير موجود.");
     }
 
     return statement;

@@ -51,7 +51,7 @@ export class ResellerRepository {
       resellerId = Number(idResult.values?.[0]?.id);
 
       if (!Number.isInteger(resellerId) || resellerId <= 0) {
-        throw new Error("تعذر تحديد رقم المحل بعد إضافته.");
+        throw new Error("تعذر تحديد رقم نقطة البيع بعد إضافته.");
       }
 
       if (balanceType !== "none" && balanceAmount > 0) {
@@ -77,7 +77,7 @@ export class ResellerRepository {
 
         if (referenceResult.values?.length) {
           throw new Error(
-            "يوجد رصيد افتتاحي مسجل لهذا المحل مسبقاً.",
+            "يوجد رصيد افتتاحي مسجل لهذا نقطة البيع مسبقاً.",
           );
         }
 
@@ -124,7 +124,7 @@ export class ResellerRepository {
         | undefined;
 
       if (!reseller) {
-        throw new Error("تمت الإضافة ولكن تعذرت قراءة بيانات المحل.");
+        throw new Error("تمت الإضافة ولكن تعذرت قراءة بيانات نقطة البيع.");
       }
 
       return reseller;
@@ -242,7 +242,7 @@ export class ResellerRepository {
     const reseller = await this.getById(id);
 
     if (!reseller) {
-      throw new Error("المحل غير موجود.");
+      throw new Error("نقطة البيع غير موجود.");
     }
 
     return reseller;
@@ -266,7 +266,7 @@ export class ResellerRepository {
     const reseller = await this.getById(id);
 
     if (!reseller) {
-      throw new Error("المحل غير موجود.");
+      throw new Error("نقطة البيع غير موجود.");
     }
 
     return reseller;

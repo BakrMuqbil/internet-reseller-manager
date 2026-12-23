@@ -15,7 +15,7 @@ function normalizeText(value?: string | null): string | null {
 
 function validateId(id: number): void {
   if (!Number.isInteger(id) || id <= 0) {
-    throw new Error("رقم المحل غير صحيح.");
+    throw new Error("رقم نقطة البيع غير صحيح.");
   }
 }
 
@@ -23,7 +23,7 @@ function normalizeInput(input: ResellerInput): ResellerInput {
   const name = input.name?.trim();
 
   if (!name) {
-    throw new Error("اسم المحل مطلوب.");
+    throw new Error("اسم نقطة البيع مطلوب.");
   }
 
   return {
@@ -95,7 +95,7 @@ export class ResellerService {
     const existing = await resellerRepository.getById(id);
 
     if (!existing) {
-      throw new Error("المحل غير موجود.");
+      throw new Error("نقطة البيع غير موجود.");
     }
 
     const normalized = normalizeInput(input);
@@ -110,13 +110,13 @@ export class ResellerService {
     validateId(id);
 
     if (status !== "active" && status !== "inactive") {
-      throw new Error("حالة المحل غير صحيحة.");
+      throw new Error("حالة نقطة البيع غير صحيحة.");
     }
 
     const existing = await resellerRepository.getById(id);
 
     if (!existing) {
-      throw new Error("المحل غير موجود.");
+      throw new Error("نقطة البيع غير موجود.");
     }
 
     return resellerRepository.setStatus(id, status);

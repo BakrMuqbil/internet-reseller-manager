@@ -22,6 +22,97 @@ function formatMoney(value: number): string {
   return new Intl.NumberFormat("en-US").format(value) + " ر.ي";
 }
 
+function CategoryIcon({
+  name,
+}: {
+  name: "category" | "search" | "check" | "pause" | "edit";
+}) {
+  const common = {
+    width: 22,
+    height: 22,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.8,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true as const,
+  };
+
+  switch (name) {
+    case "category":
+      return (
+        <svg {...common}>
+          <rect x="3" y="3" width="8" height="8" rx="1.5" />
+          <rect x="13" y="3" width="8" height="8" rx="1.5" />
+          <rect x="3" y="13" width="8" height="8" rx="1.5" />
+          <rect x="13" y="13" width="8" height="8" rx="1.5" />
+        </svg>
+      );
+    case "search":
+      return (
+        <svg {...common}>
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-4-4" />
+        </svg>
+      );
+    case "check":
+      return <svg {...common}><path d="m5 12 4 4L19 6" /></svg>;
+    case "pause":
+      return <svg {...common}><path d="M8 5v14M16 5v14" /></svg>;
+    case "edit":
+      return (
+        <svg {...common}>
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z" />
+        </svg>
+      );
+  }
+}
+
+function StatCard({
+  title,
+  value,
+  type,
+}: {
+  title: string;
+  value: number;
+  type: "total" | "active" | "inactive";
+}) {
+  const styles = {
+    total: {
+      icon: "bg-blue-50 text-blue-600",
+      number: "text-slate-900",
+    },
+    active: {
+      icon: "bg-emerald-50 text-emerald-600",
+      number: "text-emerald-600",
+    },
+    inactive: {
+      icon: "bg-rose-50 text-rose-600",
+      number: "text-rose-600",
+    },
+  };
+
+  return (
+    <div className="rounded-2xl border border-[#E5EAF2] bg-white p-3.5 shadow-[0_3px_12px_rgba(31,52,86,0.04)] sm:p-5">
+      <div className="flex items-center justify-between gap-1">
+        <p className="text-[11px] font-semibold leading-5 text-slate-500 sm:text-sm">
+          {title}
+        </p>
+        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${styles[type].icon}`}>
+          {type === "total" && <CategoryIcon name="category" />}
+          {type === "active" && <CategoryIcon name="check" />}
+          {type === "inactive" && <CategoryIcon name="pause" />}
+        </span>
+      </div>
+      <p className={`mt-2 text-2xl font-extrabold tabular-nums sm:text-3xl ${styles[type].number}`}>
+        {value}
+      </p>
+    </div>
+  );
+}
+
 export default function CategoriesPage() {
   const [categories, setCategories] = useState<CardCategory[]>([]);
   const [search, setSearch] = useState("");
@@ -77,7 +168,7 @@ export default function CategoriesPage() {
 
   function openAddForm() {
     setEditingId(null);
-    setForm(emptyForm);
+    setForm({ ...emptyForm });
     setError("");
     setSuccess("");
     setShowForm(true);
@@ -104,7 +195,7 @@ export default function CategoriesPage() {
 
     setShowForm(false);
     setEditingId(null);
-    setForm(emptyForm);
+    setForm({ ...emptyForm });
   }
 
   async function handleSubmit(
@@ -127,7 +218,7 @@ export default function CategoriesPage() {
 
       setShowForm(false);
       setEditingId(null);
-      setForm(emptyForm);
+      setForm({ ...emptyForm });
 
       await loadCategories();
     } catch (err) {
@@ -181,161 +272,204 @@ export default function CategoriesPage() {
     (item) => item.status === "inactive",
   ).length;
 
+  const inputClass =
+    "w-full rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
+
+  const labelClass = "mb-2 block text-sm font-semibold text-slate-700";
+
   return (
     <main
       dir="rtl"
-      className="min-h-screen bg-slate-50 p-4 text-slate-800 sm:p-6"
+      className="min-h-screen bg-[#F3F6FB] px-4 pb-10 pt-5 text-[#17243B] sm:px-6 sm:pt-6"
     >
-      <div className="mx-auto max-w-5xl space-y-6">
-        <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <div>
-            <h1 className="text-2xl font-bold text-slate-900">
-              فئات الكروت
-            </h1>
+      <div className="mx-auto max-w-6xl space-y-5">
 
-            <p className="mt-2 text-sm text-slate-500">
-              إدارة أنواع الكروت وأسعار الجملة والتجزئة.
-            </p>
+        {/* Header */}
+        <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E8F0FF] text-[#2864D8]">
+              <CategoryIcon name="category" />
+            </span>
+            <div>
+              <h1 className="text-xl font-extrabold text-[#17243B] sm:text-2xl">
+                الفئات
+              </h1>
+              <p className="mt-1 text-xs text-slate-500 sm:text-sm">
+                إدارة أنواع الكروت وأسعار الجملة والتجزئة
+              </p>
+            </div>
           </div>
 
           <button
             type="button"
             onClick={openAddForm}
-            className="rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700"
+            className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#2864D8] px-5 py-3 text-sm font-bold text-white shadow-md shadow-blue-600/15 transition hover:bg-blue-700 active:scale-[0.98]"
           >
-            + إضافة فئة جديدة
+            <span className="text-xl leading-none">+</span>
+            إضافة فئة جديدة
           </button>
         </header>
 
+        {/* Alerts */}
         {success && (
-          <div className="rounded-xl border border-green-200 bg-green-50 p-3 text-sm text-green-700">
+          <div
+            role="status"
+            className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm font-medium text-emerald-700"
+          >
+            <CategoryIcon name="check" />
             {success}
           </div>
         )}
 
         {error && (
-          <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+          <div
+            role="alert"
+            className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700"
+          >
             {error}
           </div>
         )}
 
-        <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-sm text-slate-500">
-              إجمالي الفئات المعروضة
-            </p>
-            <p className="mt-2 text-3xl font-bold">
-              {categories.length}
-            </p>
-          </div>
+        {/* Statistics */}
+        <section className="grid grid-cols-3 gap-2.5 sm:gap-4">
+          <StatCard title="إجمالي المعروض" value={categories.length} type="total" />
+          <StatCard title="النشطة" value={activeCount} type="active" />
+          <StatCard title="المتوقفة" value={inactiveCount} type="inactive" />
+        </section>
 
-          <div className="rounded-2xl border border-green-200 bg-white p-5 shadow-sm">
-            <p className="text-sm text-slate-500">
-              الفئات النشطة
-            </p>
-            <p className="mt-2 text-3xl font-bold text-green-600">
-              {activeCount}
-            </p>
-          </div>
+        {/* Search and Filter */}
+        <section className="rounded-2xl border border-[#E5EAF2] bg-white p-3.5 shadow-[0_3px_12px_rgba(31,52,86,0.04)] sm:p-4">
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <div className="relative min-w-0 flex-1">
+              <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">
+                <CategoryIcon name="search" />
+              </span>
+              <input
+                type="search"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="ابحث عن اسم الفئة..."
+                className={`${inputClass} pr-11`}
+              />
+            </div>
 
-          <div className="rounded-2xl border border-red-200 bg-white p-5 shadow-sm">
-            <p className="text-sm text-slate-500">
-              الفئات المتوقفة
-            </p>
-            <p className="mt-2 text-3xl font-bold text-red-600">
-              {inactiveCount}
-            </p>
+            <select
+              value={statusFilter}
+              onChange={(event) =>
+                setStatusFilter(
+                  event.target.value as CategoryStatus | "all",
+                )
+              }
+              className={`${inputClass} sm:w-44`}
+              aria-label="تصفية حسب الحالة"
+            >
+              <option value="all">جميع الحالات</option>
+              <option value="active">النشطة فقط</option>
+              <option value="inactive">المتوقفة فقط</option>
+            </select>
           </div>
         </section>
 
-        <section className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row">
-          <input
-            type="search"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="ابحث عن اسم الفئة..."
-            className="min-w-0 flex-1 rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-blue-500"
-          />
-
-          <select
-            value={statusFilter}
-            onChange={(event) =>
-              setStatusFilter(
-                event.target.value as CategoryStatus | "all",
-              )
-            }
-            className="rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-blue-500"
-          >
-            <option value="all">جميع الحالات</option>
-            <option value="active">نشطة</option>
-            <option value="inactive">متوقفة</option>
-          </select>
-        </section>
-
-        <section>
-          <h2 className="mb-3 font-bold text-slate-800">
-            قائمة الفئات
-          </h2>
+        {/* Categories List */}
+        <section className="overflow-hidden rounded-2xl border border-[#E5EAF2] bg-white shadow-[0_3px_12px_rgba(31,52,86,0.04)]">
+          <div className="flex items-center justify-between border-b border-slate-100 px-4 py-4 sm:px-5">
+            <div>
+              <h2 className="font-bold text-slate-800">
+                قائمة الفئات
+              </h2>
+              <p className="mt-1 text-xs text-slate-400">
+                {categories.length} فئة معروضة
+              </p>
+            </div>
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EDF3FF] text-[#2864D8]">
+              <CategoryIcon name="category" />
+            </span>
+          </div>
 
           {loading ? (
-            <div className="rounded-2xl bg-white p-10 text-center text-slate-500">
-              جارٍ تحميل الفئات...
+            <div className="space-y-3 p-4">
+              {[1, 2, 3].map((item) => (
+                <div
+                  key={item}
+                  className="animate-pulse rounded-xl border border-slate-100 p-4"
+                >
+                  <div className="h-4 w-1/3 rounded bg-slate-100" />
+                  <div className="mt-3 h-3 w-2/3 rounded bg-slate-100" />
+                  <div className="mt-4 h-12 rounded bg-slate-100" />
+                </div>
+              ))}
             </div>
           ) : categories.length === 0 ? (
-            <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
-              <p className="font-semibold">
+            <div className="px-5 py-14 text-center">
+              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
+                <CategoryIcon name="category" />
+              </span>
+              <p className="mt-4 font-bold text-slate-700">
                 لا توجد فئات لعرضها
               </p>
-              <p className="mt-2 text-sm text-slate-500">
-                أضف فئة جديدة للبدء.
+              <p className="mt-2 text-sm text-slate-400">
+                أضف فئة جديدة أو غيّر خيارات البحث.
               </p>
+              {!search && statusFilter === "all" && (
+                <button
+                  type="button"
+                  onClick={openAddForm}
+                  className="mt-5 rounded-xl bg-[#2864D8] px-5 py-2.5 text-sm font-bold text-white"
+                >
+                  إضافة أول فئة
+                </button>
+              )}
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 sm:gap-4 sm:p-4 lg:grid-cols-3">
               {categories.map((category) => (
                 <article
                   key={category.id}
-                  className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                  className="rounded-2xl border border-[#E8EDF5] bg-white p-4 transition duration-200 hover:border-blue-200 hover:shadow-[0_5px_18px_rgba(31,75,145,0.07)] sm:p-5"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <h3 className="text-lg font-bold text-slate-900">
-                        {category.name}
-                      </h3>
-
-                      {category.face_value !== null && (
-                        <p className="mt-1 text-sm text-slate-500">
-                          القيمة الاسمية: {formatMoney(category.face_value)}
-                        </p>
-                      )}
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EDF3FF] text-[#2864D8]">
+                        <CategoryIcon name="category" />
+                      </span>
+                      <div className="min-w-0">
+                        <h3 className="truncate font-bold text-slate-800">
+                          {category.name}
+                        </h3>
+                        {category.face_value !== null && (
+                          <p className="mt-1 text-xs text-slate-500">
+                            القيمة الاسمية: {formatMoney(category.face_value)}
+                          </p>
+                        )}
+                      </div>
                     </div>
 
                     <span
-                      className={
+                      className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold ${
                         category.status === "active"
-                          ? "shrink-0 rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700"
-                          : "shrink-0 rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700"
-                      }
+                          ? "bg-emerald-50 text-emerald-700"
+                          : "bg-rose-50 text-rose-700"
+                      }`}
                     >
                       {category.status === "active" ? "نشطة" : "متوقفة"}
                     </span>
                   </div>
 
-                  <div className="my-4 grid grid-cols-2 gap-3">
-                    <div className="rounded-xl bg-blue-50 p-3">
-                      <p className="text-xs text-slate-500">
+                  <div className="my-4 grid grid-cols-2 gap-2.5">
+                    <div className="rounded-xl bg-[#EDF3FF] p-3">
+                      <p className="text-[11px] font-medium text-slate-500">
                         سعر الجملة
                       </p>
-                      <p className="mt-1 font-bold text-blue-700">
+                      <p className="mt-1 break-words text-sm font-extrabold text-[#2864D8]">
                         {formatMoney(category.wholesale_price)}
                       </p>
                     </div>
 
                     <div className="rounded-xl bg-slate-50 p-3">
-                      <p className="text-xs text-slate-500">
+                      <p className="text-[11px] font-medium text-slate-500">
                         سعر التجزئة
                       </p>
-                      <p className="mt-1 font-bold">
+                      <p className="mt-1 break-words text-sm font-extrabold text-slate-700">
                         {category.retail_price !== null
                           ? formatMoney(category.retail_price)
                           : "غير محدد"}
@@ -344,28 +478,29 @@ export default function CategoriesPage() {
                   </div>
 
                   {category.description && (
-                    <p className="mb-4 text-sm text-slate-500">
+                    <p className="mb-4 rounded-lg bg-slate-50 px-3 py-2 text-xs leading-5 text-slate-500">
                       {category.description}
                     </p>
                   )}
 
-                  <div className="flex items-center justify-between border-t border-slate-100 pt-4">
+                  <div className="flex items-center gap-2 border-t border-slate-100 pt-3">
                     <button
                       type="button"
                       onClick={() => openEditForm(category)}
-                      className="font-semibold text-blue-600 hover:text-blue-800"
+                      className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-blue-50 px-3 py-2.5 text-xs font-bold text-blue-700 transition hover:bg-blue-100"
                     >
-                      تعديل البيانات
+                      <CategoryIcon name="edit" />
+                      تعديل
                     </button>
 
                     <button
                       type="button"
                       onClick={() => void toggleStatus(category)}
-                      className={
+                      className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-bold transition ${
                         category.status === "active"
-                          ? "font-semibold text-red-600 hover:text-red-800"
-                          : "font-semibold text-green-600 hover:text-green-800"
-                      }
+                          ? "bg-rose-50 text-rose-700 hover:bg-rose-100"
+                          : "bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                      }`}
                     >
                       {category.status === "active"
                         ? "إيقاف الفئة"
@@ -378,21 +513,32 @@ export default function CategoriesPage() {
           )}
         </section>
 
+        {/* Add / Edit Modal */}
         {showForm && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/50 p-4">
-            <div className="my-auto w-full max-w-xl rounded-2xl bg-white p-5 shadow-xl sm:p-6">
-              <div className="mb-5 flex items-center justify-between">
-                <h2 className="text-xl font-bold">
-                  {editingId !== null
-                    ? "تعديل الفئة"
-                    : "إضافة فئة جديدة"}
-                </h2>
+          <div
+            className="fixed inset-0 z-[100] flex items-end justify-center overflow-y-auto bg-slate-950/50 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) closeForm();
+            }}
+          >
+            <div className="my-auto max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl bg-white p-5 shadow-2xl sm:max-h-[90vh] sm:max-w-xl sm:rounded-2xl sm:p-6">
+              <div className="mb-5 flex items-center justify-between border-b border-slate-100 pb-4">
+                <div>
+                  <h2 className="text-lg font-extrabold text-slate-800">
+                    {editingId !== null
+                      ? "تعديل الفئة"
+                      : "إضافة فئة جديدة"}
+                  </h2>
+                  <p className="mt-1 text-xs text-slate-400">
+                    أدخل بيانات الفئة وأسعارها
+                  </p>
+                </div>
 
                 <button
                   type="button"
                   onClick={closeForm}
                   disabled={saving}
-                  className="text-2xl text-slate-400"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-xl text-slate-500 transition hover:bg-slate-200 disabled:opacity-50"
                   aria-label="إغلاق"
                 >
                   ×
@@ -401,10 +547,9 @@ export default function CategoriesPage() {
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="mb-2 block text-sm font-semibold">
+                  <label className={labelClass}>
                     اسم الفئة *
                   </label>
-
                   <input
                     required
                     value={form.name}
@@ -412,15 +557,14 @@ export default function CategoriesPage() {
                       updateField("name", event.target.value)
                     }
                     placeholder="مثال: كرت 1000"
-                    className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-blue-500"
+                    className={inputClass}
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-semibold">
+                  <label className={labelClass}>
                     القيمة الاسمية للكرت
                   </label>
-
                   <input
                     type="number"
                     min="0"
@@ -435,16 +579,15 @@ export default function CategoriesPage() {
                       )
                     }
                     placeholder="اختياري"
-                    className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-blue-500"
+                    className={inputClass}
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-semibold">
+                  <label className={labelClass}>
                     سعر الجملة المعتمد *
                   </label>
-
-                  <input
+                   <input
                     required
                     type="number"
                     min="1"
@@ -463,15 +606,14 @@ export default function CategoriesPage() {
                       )
                     }
                     placeholder="بالريال اليمني"
-                    className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-blue-500"
+                    className={inputClass}
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-semibold">
+                  <label className={labelClass}>
                     سعر التجزئة
                   </label>
-
                   <input
                     type="number"
                     min="0"
@@ -486,15 +628,14 @@ export default function CategoriesPage() {
                       )
                     }
                     placeholder="اختياري"
-                    className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-blue-500"
+                    className={inputClass}
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-semibold">
+                  <label className={labelClass}>
                     الوصف أو مدة الكرت
                   </label>
-
                   <textarea
                     rows={3}
                     value={form.description ?? ""}
@@ -502,24 +643,23 @@ export default function CategoriesPage() {
                       updateField("description", event.target.value)
                     }
                     placeholder="مثال: صلاحية 24 ساعة..."
-                    className="w-full resize-y rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-blue-500"
+                    className={`${inputClass} resize-y`}
                   />
                 </div>
 
-                <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row">
+                <div className="flex flex-col-reverse gap-3 border-t border-slate-100 pt-4 sm:flex-row">
                   <button
                     type="button"
                     onClick={closeForm}
                     disabled={saving}
-                    className="flex-1 rounded-xl border border-slate-200 px-4 py-3 font-semibold text-slate-600"
+                    className="flex-1 rounded-xl border border-slate-200 px-4 py-3 text-sm font-bold text-slate-600 transition hover:bg-slate-50 disabled:opacity-50"
                   >
                     إلغاء
                   </button>
-
-                  <button
+                    <button
                     type="submit"
                     disabled={saving}
-                    className="flex-1 rounded-xl bg-blue-600 px-4 py-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+                    className="flex-1 rounded-xl bg-[#2864D8] px-4 py-3 text-sm font-bold text-white shadow-md shadow-blue-600/15 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {saving
                       ? "جارٍ الحفظ..."
